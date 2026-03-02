@@ -1,0 +1,92 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Registro
+struct Contacto {
+    string nombre;
+    string telefono;
+    string email;
+};
+
+// Clase Agenda
+class Agenda {
+private:
+    vector<Contacto> contactos;
+
+public:
+    void agregarContacto() {
+        Contacto c;
+        cout << "Nombre: ";
+        cin.ignore();
+        getline(cin, c.nombre);
+        cout << "Telefono: ";
+        getline(cin, c.telefono);
+        cout << "Email: ";
+        getline(cin, c.email);
+
+        contactos.push_back(c);
+        cout << "Contacto agregado correctamente.\n";
+    }
+
+    void listarContactos() {
+        cout << "\n--- Lista de Contactos ---\n";
+        for (int i = 0; i < contactos.size(); i++) {
+            cout << "Nombre: " << contactos[i].nombre << endl;
+            cout << "Telefono: " << contactos[i].telefono << endl;
+            cout << "Email: " << contactos[i].email << endl;
+            cout << "-------------------------\n";
+        }
+    }
+
+    void buscarContacto() {
+        string nombreBuscado;
+        cout << "Ingrese el nombre a buscar: ";
+        cin.ignore();
+        getline(cin, nombreBuscado);
+
+        for (int i = 0; i < contactos.size(); i++) {
+            if (contactos[i].nombre == nombreBuscado) {
+                cout << "Contacto encontrado:\n";
+                cout << "Telefono: " << contactos[i].telefono << endl;
+                cout << "Email: " << contactos[i].email << endl;
+                return;
+            }
+        }
+        cout << "Contacto no encontrado.\n";
+    }
+};
+
+int main() {
+    Agenda agenda;
+    int opcion;
+
+    do {
+        cout << "\n--- AGENDA TELEFONICA ---\n";
+        cout << "1. Agregar contacto\n";
+        cout << "2. Listar contactos\n";
+        cout << "3. Buscar contacto\n";
+        cout << "4. Salir\n";
+        cout << "Opcion: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                agenda.agregarContacto();
+                break;
+            case 2:
+                agenda.listarContactos();
+                break;
+            case 3:
+                agenda.buscarContacto();
+                break;
+            case 4:
+                cout << "Saliendo del sistema...\n";
+                break;
+            default:
+                cout << "Opcion invalida.\n";
+        }
+    } while (opcion != 4);
+
+    return 0;
+}
